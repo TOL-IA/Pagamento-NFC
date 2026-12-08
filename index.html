@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagamentos</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #1c1c1e;
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+    }
+    p {
+      margin: 0;
+      color: #a1a1a6;
+      font-size: 0.95rem;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin-top: 18px;
+      border-radius: 12px;
+      background: #0075eb;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    .box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #2c2c2e;
+    }
+    .numero {
+      display: block;
+      margin: 8px 0 12px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .btn-copiar {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: #3a3a3c;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Enviar Pagamento</h2>
+    <p>Escolhe como preferes enviar:</p>
+
+    <a class="btn" href="https://revolut.me/tiagoleite7" target="_blank" rel="noopener">
+      Pagar com Revolut
+    </a>
+
+    <div class="box">
+      <strong>MB WAY</strong>
+      <span class="numero" id="mbway">+351 919429634</span>
+      <button class="btn-copiar" onclick="copiarNumero()">Copiar número</button>
+    </div>
+  </div>
+
+  <script>
+    function copiarNumero() {
+      const numero = document.getElementById("mbway").innerText;
+      navigator.clipboard.writeText(numero).then(() => {
+        const btn = document.querySelector(".btn-copiar");
+        btn.innerText = "Copiado!";
+        setTimeout(() => { btn.innerText = "Copiar número"; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
